@@ -1,0 +1,13 @@
+name: iOS Build
+on:
+  push:
+    branches: [ios]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - run: xcodebuild -project TodoX.xcodeproj -scheme TodoX -configuration Release -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
